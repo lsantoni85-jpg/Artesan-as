@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Artesanías Raíces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #faf7f2;
+}
+header {
+    background: #8d6e63;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+button {
+    background: #8d6e63;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: #5d4037;
+}
+.cart {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 8px;
+}
+footer {
+    background: #6d4c41;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Artesanías Raíces</h1>
+<p>Tienda online – Hecho a mano</p>
+</header>
+
+<section class="products">
+<div class="product">
+<img src="https://images.unsplash.com/photo-1616627981040-1f26b19e4f74">
+<h3>Cerámica artesanal</h3>
+<p>$25</p>
+<button onclick="addToCart('Cerámica artesanal',25)">Agregar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6">
+<h3>Textiles tradicionales</h3>
+<p>$40</p>
+<button onclick="addToCart('Textiles tradicionales',40)">Agregar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1602526432604-029a709e131c">
+<h3>Joyería artesanal</h3>
+<p>$30</p>
+<button onclick="addToCart('Joyería artesanal',30)">Agregar</button>
+</div>
+</section>
+
+<section class="cart">
+<h2>🛒 Carrito</h2>
+<ul id="cartList"></ul>
+<p><strong>Total: $<span id="total">0</span></strong></p>
+
+<button onclick="buyWhatsApp()">Comprar por WhatsApp</button>
+
+<br><br>
+
+<a href="https://www.mercadopago.com" target="_blank">
+<button>Pagar con Mercado Pago</button>
+</a>
+
+<a href="https://www.paypal.com" target="_blank">
+<button>Pagar con PayPal</button>
+</a>
+</section>
+
+<footer>
+<p>📞 WhatsApp: +52 555 123 4567</p>
+<p>© 2026 Artesanías Raíces</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(product, price) {
+    cart.push({product, price});
+    total += price;
+    renderCart();
+}
+
+function renderCart() {
+    const list = document.getElementById("cartList");
+    list.innerHTML = "";
+    cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.product} - $${item.price}`;
+        list.appendChild(li);
+    });
+    document.getElementById("total").textContent = total;
+}
+
+function buyWhatsApp() {
+    let message = "Hola, quiero comprar:%0A";
+    cart.forEach(item => {
+        message += `- ${item.product} ($${item.price})%0A`;
+    });
+    message += `Total: $${total}`;
+    window.open(`https://wa.me/525551234567?text=${message}`, "_blank");
+}
+</script>
+
+</body>
+</html>
